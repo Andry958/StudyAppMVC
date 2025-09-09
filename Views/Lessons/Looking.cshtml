@@ -1,47 +1,63 @@
 ﻿@model StudyApp.Data.Entities.Lesson
 
-<div class="container mt-4">
+<div class="container mt-5">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card h-100">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+                <!-- Зображення -->
                 <img src="@(Model.ImageUrl ?? "https://thumbs.dreamstime.com/b/no-image-icon-vector-available-picture-symbol-isolated-white-background-suitable-user-interface-element-205805243.jpg")"
-                     class="card-img-top" alt="@Model.Title" style="height: 300px; object-fit: cover;">
-                <div class="card-body">
-                    <h5 class="card-title">@Model.Title</h5>
-                    <p class="card-text">
-                        <strong>Subject:</strong>
-                        <span class="badge bg-info">@Model.Subject.Name</span>
+                     class="card-img-top"
+                     alt="@Model.Title"
+                     style="height: 350px; object-fit: cover;">
+
+                <!-- Основний блок -->
+                <div class="card-body p-4">
+                    <h2 class="card-title fw-bold text-primary mb-3">@Model.Title</h2>
+
+                    <p class="mb-2">
+                        <span class="fw-semibold">Subject:</span>
+                        <span class="badge bg-info text-dark">@Model.Subject.Name</span>
                     </p>
+
                     @if (!string.IsNullOrEmpty(Model.Author))
                     {
-                        <p class="card-text">
-                            <strong>Author:</strong> @Model.Author
+                        <p class="mb-2">
+                            <i class="bi bi-person-circle text-secondary"></i>
+                            <span class="fw-semibold">Author:</span> @Model.Author
                         </p>
                     }
-                    <p class="card-text">
-                        <strong>Created:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+
+                    <p class="mb-3">
+                        <i class="bi bi-calendar3 text-secondary"></i>
+                        <span class="fw-semibold">Created:</span> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
                     </p>
+
                     @if (!string.IsNullOrEmpty(Model.Content))
                     {
-                        <div class="mt-3">
-                            <h6>Content:</h6>
-                            <p class="card-text">@Model.Content</p>
+                        <div class="mt-4">
+                            <h5 class="fw-semibold">Content</h5>
+                            <p class="text-muted">@Model.Content</p>
                         </div>
                     }
                 </div>
-                <div class="card-footer d-flex justify-content-between">
-                    <button type="button" class="btn btn-success">
-                        <i class="fas fa-heart"></i> Add to favorites
+
+                <!-- Footer -->
+                <div class="card-footer bg-light border-0 d-flex justify-content-between p-3">
+                    <button type="button" class="btn btn-outline-success">
+                        <i class="bi bi-heart-fill"></i> Add to favorites
                     </button>
+
                     @if (!string.IsNullOrEmpty(Model.PdfUrl))
                     {
-                        <a href="@Model.PdfUrl" target="_blank" class="btn btn-primary">
-                            <i class="fas fa-file-pdf"></i> View PDF
+                        <a href="@Model.PdfUrl" target="_blank" class="btn btn-outline-danger">
+                            <i class="bi bi-file-earmark-pdf-fill"></i> View PDF
                         </a>
                     }
-                    <button type="button" class="btn btn-secondary" onclick="history.back()">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </button>
+
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Back
+                    </a>
                 </div>
             </div>
         </div>

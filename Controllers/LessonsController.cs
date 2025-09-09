@@ -47,14 +47,34 @@ public class LessonsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Create(Lesson lesson)
     {
+        if(lesson.Title is null || lesson.SubjectId == Guid.Empty || lesson.Title.Length < 3 || !char.IsUpper(lesson.Title[0]))
+            {
+            ViewBag.Subjects = new SelectList(_context.Subjects, "Id", "Name", lesson.SubjectId);
+            if (lesson.Title is null || lesson.Title.Length < 3)
+            {
+                ModelState.AddModelError("Title", "Title must have at least 3 characters.");
+            }
+            else if (!char.IsUpper(lesson.Title[0]))
+            {
+                ModelState.AddModelError("Title", "Title must start with a capital letter.");
+            }
 
-            lesson.CreatedAt = DateTime.UtcNow;
-            _context.Lessons.Add(lesson);
-            _context.SaveChanges();
-            Console.WriteLine("Lesson created successfully.");
-            return RedirectToAction(nameof(Index));
+            if (lesson.SubjectId == Guid.Empty)
+            {
+                ModelState.AddModelError("SubjectId", "Please select a subject.");
+            }
 
-        //return View(lesson);
+            return View(lesson);
+        }
+
+
+        lesson.CreatedAt = DateTime.UtcNow;
+        _context.Lessons.Add(lesson);
+        _context.SaveChanges();
+        Console.WriteLine("Lesson created successfully.");
+        return RedirectToAction(nameof(Index));
+
+
     }
 
     public IActionResult Edit(Guid id)

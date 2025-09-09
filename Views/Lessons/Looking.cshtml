@@ -1,0 +1,49 @@
+﻿@model StudyApp.Data.Entities.Lesson
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card h-100">
+                <img src="@(Model.ImageUrl ?? "https://thumbs.dreamstime.com/b/no-image-icon-vector-available-picture-symbol-isolated-white-background-suitable-user-interface-element-205805243.jpg")"
+                     class="card-img-top" alt="@Model.Title" style="height: 300px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">@Model.Title</h5>
+                    <p class="card-text">
+                        <strong>Subject:</strong>
+                        <span class="badge bg-info">@Model.Subject.Name</span>
+                    </p>
+                    @if (!string.IsNullOrEmpty(Model.Author))
+                    {
+                        <p class="card-text">
+                            <strong>Author:</strong> @Model.Author
+                        </p>
+                    }
+                    <p class="card-text">
+                        <strong>Created:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                    </p>
+                    @if (!string.IsNullOrEmpty(Model.Content))
+                    {
+                        <div class="mt-3">
+                            <h6>Content:</h6>
+                            <p class="card-text">@Model.Content</p>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-heart"></i> Add to favorites
+                    </button>
+                    @if (!string.IsNullOrEmpty(Model.PdfUrl))
+                    {
+                        <a href="@Model.PdfUrl" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-file-pdf"></i> View PDF
+                        </a>
+                    }
+                    <button type="button" class="btn btn-secondary" onclick="history.back()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
